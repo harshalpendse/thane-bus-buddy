@@ -1,0 +1,7 @@
+Find your nearest Thane bus stop, see the next buses, and check routes on a map.
+
+Bus stops, departures, routes and live buses come from the unofficial reclaim.city Transit API. Map tiles come from OpenStreetMap. We do not own or run these backends; the app only uses their APIs, so timings can be wrong, delayed or unavailable.
+
+Thane Bus Buddy is an independent app, not affiliated with or endorsed by Thane Municipal Transport (TMT), reclaim.city or OpenStreetMap.
+
+Your location is sent to the reclaim.city API to find nearby stops.
