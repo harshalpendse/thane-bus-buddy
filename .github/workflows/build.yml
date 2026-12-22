@@ -1,0 +1,29 @@
+name: Build APK
+on:
+  push:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+      - run: flutter --version
+      - run: flutter pub get
+      - run: flutter build apk --release
+      - name: Fail if Google Play Services got into the APK
+        run: |
+          unzip -o -q build/app/outputs/flutter-apk/app-release.apk 'classes*.dex' -d /tmp/dex
+          D=$(ls "$ANDROID_HOME"/build-tools/*/dexdump | tail -1); if for f in /tmp/dex/classes*.dex; do "$D" "$f"; done | grep -m5 "Class descriptor.*Lcom/google/android/gms/"; then exit 1; fi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: thane-bus-buddy-apk
+          path: build/app/outputs/flutter-apk/app-release.apk
