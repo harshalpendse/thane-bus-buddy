@@ -19,6 +19,10 @@ Municipal Transport (TMT), reclaim.city or OpenStreetMap.
 Your location is sent to the reclaim.city API to find nearby stops. Loading the map requests
 tiles for the area on screen from OpenStreetMap.
 
+## License
+
+GPL-3.0. See `LICENSE`.
+
 ## Build
 
 On Windows, run `build.bat`. It creates `TmtNearby-flutter.apk`.

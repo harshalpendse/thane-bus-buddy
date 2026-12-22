@@ -1,4 +1,4 @@
-package com.tmtnearby.tmt_nearby
+package io.github.harshalpendse.thanebusbuddy
 
 import io.flutter.embedding.android.FlutterActivity
 

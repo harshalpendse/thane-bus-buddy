@@ -18,7 +18,7 @@ set "PATH=%USERPROFILE%\flutter\bin;%PATH%"
 :found
 echo If asked about Android licenses, read them and type y to accept.
 call flutter doctor --android-licenses
-call flutter create --platforms=android --org com.tmtnearby --project-name tmt_nearby . || goto failed
+if not exist android\app\src\main\AndroidManifest.xml call flutter create --platforms=android --org io.github.harshalpendse --project-name tmt_nearby . || goto failed
 if exist test\widget_test.dart del test\widget_test.dart
 powershell -NoProfile -Command "$m='android\app\src\main\AndroidManifest.xml'; $t=Get-Content -Raw $m; if($t -notmatch 'ACCESS_FINE_LOCATION'){ $p=''; foreach($n in 'INTERNET','ACCESS_FINE_LOCATION','ACCESS_COARSE_LOCATION'){ $p+=[char]10+'    <uses-permission android:name=\"android.permission.'+$n+'\"/>' }; $t=$t -replace '(<manifest[^>]*>)',('$1'+$p) }; $t=$t.Replace('android:label=\"tmt_nearby\"','android:label=\"Bus Buddy\"'); Set-Content -Path $m -Value $t -Encoding ASCII" || goto failed
 call flutter pub get || goto failed

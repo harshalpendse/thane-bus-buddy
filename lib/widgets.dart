@@ -158,7 +158,7 @@ class AppMap extends StatelessWidget {
       children: [
         TileLayer(
           urlTemplate: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
-          userAgentPackageName: 'com.tmtnearby.tmt_nearby',
+          userAgentPackageName: 'io.github.harshalpendse.thanebusbuddy',
           tileBuilder: dark ? darkModeTileBuilder : _mutedTiles,
         ),
         if (line.length > 1)
